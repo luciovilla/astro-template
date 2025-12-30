@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  shareImage?: string;
+}
+
+const {
+  title = "Fallback title",
+  description = "Fallback description",
+  shareImage = "og.png",
+} = Astro.props;
+
+const siteDomain = "https://www.my-site.dev";
+const canonicalURL = new URL(Astro.url.pathname, siteDomain);
+const imageURL = new URL(shareImage, siteDomain);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href={`${canonicalURL}/favicon.svg`} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+	    <meta property="og:url" content={canonicalURL} />
+    	<meta property="og:title" content={title} />
+    	<meta property="og:description" content={description} />
+    	<meta property="og:image" content={imageURL} />
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={imageURL} />
+	</head>
+	<body class="min-h-svh bg-background">
+		<slot />
+	</body>
+</html>
